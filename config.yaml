@@ -1,0 +1,82 @@
+# ============================================================
+# Mechantix Social Agent configuration
+#
+# Fill in the `product` section before the first real run —
+# every search query, relevance decision, and generated draft
+# is built from what you write here.
+# ============================================================
+
+product:
+  name: Mechantix
+  url: "https://REPLACE-ME.example.com"
+  # One or two paragraphs. Be concrete: what it does, for whom,
+  # and what problem it solves. The agent only claims what you
+  # write here — it will never invent features.
+  description: >
+    REPLACE ME: Describe what Mechantix does, who it is for, and the
+    problem it solves. Example: "Mechantix is a maintenance-tracking app
+    for independent auto shops and fleet owners. It logs repairs, predicts
+    upcoming service from mileage, and generates customer-ready estimates
+    in under a minute."
+  key_features:
+    - "REPLACE ME: feature one"
+    - "REPLACE ME: feature two"
+    - "REPLACE ME: feature three"
+  target_audience: "REPLACE ME: e.g. independent mechanics, small fleet owners"
+
+# ---- Where to look for comment opportunities ----------------
+search:
+  # Search phrases people use when they have the problem Mechantix solves.
+  # Questions and pain-point phrasing work far better than the product name.
+  queries:
+    - "REPLACE ME e.g.: best software for tracking vehicle maintenance"
+    - "REPLACE ME e.g.: how do you keep track of repair records"
+  # Subreddits to search inside (no r/ prefix).
+  subreddits:
+    - AskMechanics
+    - MechanicAdvice
+    - smallbusiness
+  # Also run each query across all of Reddit, not just the list above.
+  search_all_reddit: true
+  # Reddit search window: hour | day | week | month
+  time_window: week
+  # Max results pulled per individual search request.
+  results_per_query: 25
+  # Seconds to wait between Reddit requests (be polite, avoid 429s).
+  request_pause: 2.0
+  # X (Twitter) recent-search queries. Only used when the X_BEARER_TOKEN
+  # environment variable is set (requires an X API plan with search access).
+  x_queries:
+    - "REPLACE ME e.g.: tracking car maintenance app recommendation"
+
+# ---- Where to draft original posts --------------------------
+post_targets:
+  # Subreddits to write an original post draft for. The agent reads the
+  # subreddit's current hot posts first so the draft matches the room.
+  subreddits:
+    - smallbusiness
+  # Standalone X post angles — one draft is generated per theme.
+  x_themes:
+    - "REPLACE ME e.g.: a hard-won lesson from building Mechantix"
+
+# ---- How the drafts should read ------------------------------
+engagement:
+  # Voice for everything generated.
+  tone: "friendly, plainspoken, like a peer who has been there — not a marketer"
+  # How you identify yourself when the product comes up. Honest disclosure
+  # keeps accounts alive; astroturf-style comments get removed and banned.
+  disclosure: "I actually built a tool for this (Mechantix)"
+  # Hard cap on comment length. Short comments read as human.
+  max_comment_words: 120
+
+# ---- Generation settings -------------------------------------
+generation:
+  model: claude-opus-4-8
+  # Most candidates sent to Claude per run (cost control).
+  max_candidates_per_run: 15
+  # Drop drafts Claude scores below this relevance (0-10).
+  min_relevance: 6
+
+# ---- Output ---------------------------------------------------
+output_dir: output
+state_file: state/seen_posts.json
